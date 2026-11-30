@@ -2,6 +2,15 @@
 
 Changelog of rimfrost-service-oul.
 
+## 1.10.0 (2026-11-30)
+
+### Features
+
+-  Bump rimfrost-framework-handlaggning-adapter to version 2.0.0 ([0a429](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/0a42966a46ccb58) Lars Persson)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([8d9cb](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/8d9cbc416280a40) renovate[bot])  
 ## 1.9.3 (2026-11-24)
 
 ### Bug Fixes
