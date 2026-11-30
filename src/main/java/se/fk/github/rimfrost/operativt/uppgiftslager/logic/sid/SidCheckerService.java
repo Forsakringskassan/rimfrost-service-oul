@@ -3,6 +3,8 @@ package se.fk.github.rimfrost.operativt.uppgiftslager.logic.sid;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import java.util.UUID;
+
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import se.fk.github.rimfrost.operativt.uppgiftslager.logic.exception.HandlaggningReadException;
@@ -17,6 +19,9 @@ public class SidCheckerService implements SidChecker
 {
    private static final Logger LOGGER = LoggerFactory.getLogger(SidCheckerService.class);
 
+   @ConfigProperty(name = "handlaggning.instance.base-url")
+   String handlaggningInstanceBaseUrl;
+
    @Inject
    HandlaggningAdapter handlaggningAdapter;
 
@@ -28,7 +33,7 @@ public class SidCheckerService implements SidChecker
    {
       try
       {
-         var handlaggning = handlaggningAdapter.readHandlaggning(handlaggningId);
+         var handlaggning = handlaggningAdapter.readHandlaggning(handlaggningInstanceBaseUrl, handlaggningId);
          return sidAdapter.containsSid(handlaggning.yrkande().rollerIYrkande().stream().map(
                individYrkandeRoll -> (se.fk.rimfrost.framework.sid.model.Idtyp) se.fk.rimfrost.framework.sid.model.ImmutableIdtyp
                      .builder()

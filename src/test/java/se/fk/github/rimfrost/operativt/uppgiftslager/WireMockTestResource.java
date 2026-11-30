@@ -48,7 +48,7 @@ public class WireMockTestResource implements QuarkusTestResourceLifecycleManager
    protected Map<String, String> wiremockMapping(WireMockServer server)
    {
       Map<String, String> map = new HashMap<>();
-      map.put("handlaggning.api.base-url", server.baseUrl());
+      map.put("handlaggning.instance.base-url", server.baseUrl());
       map.put("sid.api.base-url", server.baseUrl());
       map.put("team.api.base-url", server.baseUrl());
       map.put("quarkus.rest-client.identity-api.url", server.baseUrl());

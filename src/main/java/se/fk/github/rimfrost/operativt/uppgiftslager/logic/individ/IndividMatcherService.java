@@ -4,6 +4,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import java.util.Optional;
 import java.util.UUID;
+
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import se.fk.github.rimfrost.operativt.uppgiftslager.logic.dto.Idtyp;
@@ -19,6 +21,9 @@ public class IndividMatcherService implements IndividMatcher
 {
    private static final Logger LOGGER = LoggerFactory.getLogger(IndividMatcherService.class);
 
+   @ConfigProperty(name = "handlaggning.instance.base-url")
+   String handlaggningInstanceBaseUrl;
+
    @Inject
    HandlaggningAdapter handlaggningAdapter;
 
@@ -30,7 +35,7 @@ public class IndividMatcherService implements IndividMatcher
    {
       try
       {
-         var handlaggning = handlaggningAdapter.readHandlaggning(handlaggningId);
+         var handlaggning = handlaggningAdapter.readHandlaggning(handlaggningInstanceBaseUrl, handlaggningId);
          return handlaggning.yrkande().rollerIYrkande().stream()
                .filter(roll -> individ.typId().equals(roll.individ().typId())
                      && individ.varde().equals(roll.individ().varde()))
