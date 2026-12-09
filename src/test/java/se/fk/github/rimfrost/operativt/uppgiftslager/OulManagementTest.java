@@ -4,6 +4,7 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import io.quarkus.test.common.QuarkusTestResource;
 import io.quarkus.test.junit.QuarkusTest;
+import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,7 +15,11 @@ import se.fk.rimfrost.oul.management.jaxrsspec.controllers.generatedsource.model
 
 import java.util.UUID;
 
+import static io.restassured.RestAssured.given;
 import static io.smallrye.common.constraint.Assert.assertNotNull;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasKey;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -469,6 +474,49 @@ public class OulManagementTest extends OulTestBase
       assertNotNull(response.getUtforare());
       assertEquals(oulHandlaggareTypId, response.getUtforare().getTypId());
       assertEquals(handlaggareId.toString(), response.getUtforare().getVarde());
+   }
+
+   @Test
+   @DisplayName("IDN-FR-03.3: GET /uppgifter och GET /uppgifter/{id}/utforare — handlaggar_id och utforare serialiseras med typId, inte typ_id")
+   void should_serialize_handlaggar_id_and_utforare_with_typId()
+   {
+      sendCreateUppgiftRequest(newCreateUppgiftRequest(UUID.randomUUID()));
+      var handlaggareId = UUID.randomUUID();
+      var uppgiftId = assignTaskToHandlaggare(handlaggareId).getOperativUppgift().getUppgiftId();
+
+      given().contentType(ContentType.JSON)
+            .queryParam("limit", 10)
+            .when().get("/uppgifter")
+            .then().statusCode(200)
+            .body("items.find { it.uppgift_id == '" + uppgiftId + "' }.handlaggar_id.typId", equalTo(oulHandlaggareTypId))
+            .body("items.find { it.uppgift_id == '" + uppgiftId + "' }.handlaggar_id.varde", equalTo(handlaggareId.toString()))
+            .body("items.find { it.uppgift_id == '" + uppgiftId + "' }.handlaggar_id", not(hasKey("typ_id")));
+
+      given().contentType(ContentType.JSON)
+            .when().get("/uppgifter/" + uppgiftId + "/utforare")
+            .then().statusCode(200)
+            .body("utforare.typId", equalTo(oulHandlaggareTypId))
+            .body("utforare.varde", equalTo(handlaggareId.toString()))
+            .body("utforare", not(hasKey("typ_id")));
+   }
+
+   @Test
+   @DisplayName("IDN-FR-03.3: PATCH /uppgifter/{id} — handlaggar_id läses och returneras med typId")
+   void should_accept_and_return_handlaggar_id_with_typId_on_update()
+   {
+      sendCreateUppgiftRequest(newCreateUppgiftRequest(UUID.randomUUID()));
+      var uppgiftId = assignTaskToHandlaggare(UUID.randomUUID()).getOperativUppgift().getUppgiftId();
+      var nyHandlaggare = UUID.randomUUID().toString();
+
+      given().contentType(ContentType.JSON)
+            .body("""
+                  {"handlaggar_id": {"typId": "%s", "varde": "%s"}}
+                  """.formatted(oulHandlaggareTypId, nyHandlaggare))
+            .when().patch("/uppgifter/{uppgiftId}", uppgiftId)
+            .then().statusCode(200)
+            .body("handlaggar_id.typId", equalTo(oulHandlaggareTypId))
+            .body("handlaggar_id.varde", equalTo(nyHandlaggare))
+            .body("handlaggar_id", not(hasKey("typ_id")));
    }
 
    private se.fk.rimfrost.oul.management.jaxrsspec.controllers.generatedsource.model.Erbjudande toErbjudande(
