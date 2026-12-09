@@ -200,10 +200,10 @@ via villkor och styra sorteringsriktning inom sin grupp.
 
 ### OUL-FR-21 — Sök uppgifter för individ
 
-- **OUL-FR-21.1** Det ska finnas en endpoint `POST /uppgifter/individ` för att söka efter uppgifter kopplade till en specifik individ.
+- **OUL-FR-21.1** Det ska finnas en endpoint `POST /uppgifter/individ/unassignable` för att söka efter uppgifter kopplade till en specifik individ.
 - **OUL-FR-21.2** Request body ska innehålla:
   - `individ` (obligatorisk) — individens identitet som `Idtyp`: `typId` (typ av identifierare, t.ex. personnummer) och `varde` (värdet för identifieraren), båda obligatoriska. Exempel: `{"individ":{"typId":"…","varde":"…"},"statuses":["Ny"]}`
-  - `statuses` (valfri) — uppgiftsstatusar att filtrera på (t.ex. `NY`, `TILLDELAD`). Om ej angiven returneras uppgifter oavsett status.
+  - `statuses` (valfri) — uppgiftsstatusar att filtrera på (t.ex. `Ny`, `Tilldelad`). Om ej angiven returneras uppgifter oavsett status.
   - `assignable` (valfri, boolean) — filter på tilldelningsbarhet. Om ej angivet returneras uppgifter oavsett tilldelningsbarhet.
 - **OUL-FR-21.3** Om `assignable=false` anges ska enbart icke tilldelningsbara uppgifter returneras.
 - **OUL-FR-21.4** OUL kan i nuläget returnera HTTP 501 om `assignable` ej anges eller om `assignable=true` anges — dessa kombinationer är inte implementerade i den initiala versionen.
@@ -222,6 +222,7 @@ Identitet beskrivs med `Idtyp { typId, varde }` i Rimfrosts kontrakt (berättels
 
 - **IDN-FR-02.3** OUL ska använda `rimfrost-service-oul-openapi` 3.0.0 och läsa individens identitet från `individ` (`typId`/`varde`). Sökningen ska ge samma resultat som tidigare för samma identitet.
 - **IDN-NFR-01.1** OUL stöder inte det gamla formatet. En body med `id_typ`/`id_varde` i stället för `individ` avvisas med HTTP 400.
+
 ---
 
 ## Uppgiftsstatus
