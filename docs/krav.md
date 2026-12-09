@@ -221,7 +221,8 @@ via villkor och styra sorteringsriktning inom sin grupp.
 
 Identitet beskrivs med `Idtyp { typId, varde }` i Rimfrosts kontrakt (berättelsen FKPOC-1596). Management-kontrakten hade tidigare snake_case `typ_id`.
 
-- **IDN-FR-03.3** OUL ska använda `rimfrost-service-oul-management-openapi` 2.0.0 och `rimfrost-service-oul-management-regler-openapi` 0.2.0. Identiteter i management- och regler-API:t (`handlaggar_id`, `individer`, `utforare`) läses och skrivs med `typId`/`varde`, inte `typ_id`.
+- **IDN-FR-03.3** OUL ska använda `rimfrost-service-oul-management-openapi` 2.0.0 och `rimfrost-service-oul-management-regler-openapi` 0.2.0. Identiteter i management- och regler-API:t (`handlaggar_id`, `utforare`) läses och skrivs med `typId`/`varde`, inte `typ_id`.
+
 ---
 
 ## Uppgiftsstatus
