@@ -10,6 +10,7 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.reactive.messaging.spi.Connector;
 import org.junit.jupiter.api.BeforeEach;
 import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.GetUppgifterHandlaggareResponse;
+import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.Idtyp;
 import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.PostUppgiftHandlaggareResponse;
 import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.PostUppgifterHandlaggareResponse;
 import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.PostUppgifterIndividUnassignableRequest;
@@ -307,6 +308,37 @@ public abstract class OulTestBase
             .when().post("/sorteringsordning")
             .then().statusCode(201)
             .extract().as(SorteringsordningResponse.class);
+   }
+
+   /**
+    * Builds a /uppgifter/individ/unassignable search request for the given individ identity.
+    *
+    * @param typId the individ identity type
+    * @param varde the individ identity value
+    * @return a request with {@code individ} set and no status filter
+    */
+   public static PostUppgifterIndividUnassignableRequest newIndividUnassignableRequest(String typId, String varde)
+   {
+      return new PostUppgifterIndividUnassignableRequest(new Idtyp(typId, varde));
+   }
+
+   /**
+    * Posts a raw JSON body to /uppgifter/individ/unassignable, expecting the given HTTP status code.
+    * Used to verify the wire format independently of the generated request class.
+    *
+    * @param jsonBody       the raw JSON request body
+    * @param handlaggarId   the caller's handläggare identity
+    * @param expectedStatus expected HTTP response status
+    * @return the response body as a string
+    */
+   public static String postUppgifterIndividUnassignableRaw(String jsonBody, UUID handlaggarId, int expectedStatus)
+   {
+      return given().contentType(ContentType.JSON)
+            .header("Authorization", bearerToken(handlaggarId))
+            .body(jsonBody)
+            .when().post("/uppgifter/individ/unassignable")
+            .then().statusCode(expectedStatus)
+            .extract().asString();
    }
 
    /**
