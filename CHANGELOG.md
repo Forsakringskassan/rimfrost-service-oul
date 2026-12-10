@@ -2,6 +2,32 @@
 
 Changelog of rimfrost-service-oul.
 
+## 3.0.0 (2026-12-10)
+
+### Breaking changes
+
+-  bump oul-management-openapi to 2.0.0 and -regler-openapi to 0.2.0 (FKPOC-1602) ([e732c](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/e732c2aa992e8a2) LisaWedin_Ductus)  
+
+### Features
+
+-  Use Jackson native deserialization for SorteringsordningEntry ([fd684](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/fd684cdb049f5b2) Lars Persson)  
+-  bump oul-management-openapi to 2.0.0 and -regler-openapi to 0.2.0 (FKPOC-1602) ([e732c](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/e732c2aa992e8a2) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  åtgärda review-kommentarer (FKPOC-1602) ([db3b8](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/db3b82add2a9898) LisaWedin_Ductus)  
+
+### Other changes
+
+**Merge remote-tracking branch 'origin/main' into feat/FKPOC-1602-typid-management-kontrakt**
+
+* # Conflicts: 
+* #	docs/krav.md 
+* Co-authored-by: copilot-swe-agent[bot] &lt;198982749+Copilot@users.noreply.github.com&gt; 
+
+[6e833](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/6e8333dc893304d) LisaWedin-Ductus *2026-12-10 07:19:31*
+
+
 ## 2.0.0 (2026-12-10)
 
 ### Breaking changes
