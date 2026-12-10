@@ -9,7 +9,7 @@ En **uppgift** representerar ett arbetsärende som ska handläggas. Den skapas a
 | Begrepp | Beskrivning |
 |---|---|
 | `handlaggning_id` | Kopplar uppgiften till en specifik handläggning |
-| `handlaggar_id` | Identifierar den handläggare som äger uppgiften (typ + värde) |
+| `handlaggar_id` | Identifierar den handläggare som äger uppgiften (`Idtyp`: `typId` + `varde`) |
 | `regel` | Regelnamnet som triggade uppgiften |
 | `roll` | Vilken handläggarroll uppgiften riktar sig till |
 | `erbjudande` | Det erbjudande uppgiften är kopplad till |
