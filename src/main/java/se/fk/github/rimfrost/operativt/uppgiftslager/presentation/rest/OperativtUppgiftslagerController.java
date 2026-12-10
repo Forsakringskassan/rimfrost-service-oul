@@ -134,8 +134,8 @@ public class OperativtUppgiftslagerController implements OperativtUppgiftslagerC
    {
       var handlaggare = identityUtil.getIdentity(routingContext.request().getHeader(HttpHeaders.AUTHORIZATION));
       var individ = ImmutableIdtyp.builder()
-            .typId(request.getIdTyp())
-            .varde(request.getIdVarde())
+            .typId(request.getIndivid().getTypId())
+            .varde(request.getIndivid().getVarde())
             .build();
       var statuses = presentationRestMapper.toUppgiftStatuses(request.getStatuses());
       var uppgifter = operativtUppgiftslagerService.getUppgifterForIndivid(individ, statuses, handlaggare);

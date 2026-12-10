@@ -200,15 +200,14 @@ via villkor och styra sorteringsriktning inom sin grupp.
 
 ### OUL-FR-21 — Sök uppgifter för individ
 
-- **OUL-FR-21.1** Det ska finnas en endpoint `POST /uppgifter/individ` för att söka efter uppgifter kopplade till en specifik individ.
+- **OUL-FR-21.1** Det ska finnas en endpoint `POST /uppgifter/individ/unassignable` för att söka efter uppgifter kopplade till en specifik individ.
 - **OUL-FR-21.2** Request body ska innehålla:
-  - `id_typ` (obligatorisk) — typ av individidentifierare (t.ex. personnummer)
-  - `id_varde` (obligatorisk) — värdet för individidentifieraren
-  - `statuses` (valfri) — uppgiftsstatusar att filtrera på (t.ex. `NY`, `TILLDELAD`). Om ej angiven returneras uppgifter oavsett status.
+  - `individ` (obligatorisk) — individens identitet som `Idtyp`: `typId` (typ av identifierare, t.ex. personnummer) och `varde` (värdet för identifieraren), båda obligatoriska. Exempel: `{"individ":{"typId":"…","varde":"…"},"statuses":["Ny"]}`
+  - `statuses` (valfri) — uppgiftsstatusar att filtrera på (t.ex. `Ny`, `Tilldelad`). Om ej angiven returneras uppgifter oavsett status.
   - `assignable` (valfri, boolean) — filter på tilldelningsbarhet. Om ej angivet returneras uppgifter oavsett tilldelningsbarhet.
 - **OUL-FR-21.3** Om `assignable=false` anges ska enbart icke tilldelningsbara uppgifter returneras.
 - **OUL-FR-21.4** OUL kan i nuläget returnera HTTP 501 om `assignable` ej anges eller om `assignable=true` anges — dessa kombinationer är inte implementerade i den initiala versionen.
-- **OUL-FR-21.5** OUL filtrerar först uppgifter i egen databas på `status` och `assignable`. För varje matchande uppgift anropas handläggningstjänsten med uppgiftens `handlaggningId` för att avgöra om individen (via `id_typ`/`id_varde`) förekommer i någon yrkanderoll. Uppgifter där individen inte matchar exkluderas ur svaret.
+- **OUL-FR-21.5** OUL filtrerar först uppgifter i egen databas på `status` och `assignable`. För varje matchande uppgift anropas handläggningstjänsten med uppgiftens `handlaggningId` för att avgöra om individen (via `individ.typId`/`individ.varde`) förekommer i någon yrkanderoll. Uppgifter där individen inte matchar exkluderas ur svaret.
 - **OUL-FR-21.6** SID-märkta uppgifter ska exkluderas ur svaret om den anropande handläggaren saknar SID-behörighet, på samma sätt som i OUL-FR-17.5.
 - **OUL-FR-21.7** Om SID-status för en uppgift eller handläggarens SID-behörighet inte kan avgöras ska hela anropet returnera HTTP 500 (jfr OUL-FR-05.6).
 
@@ -216,6 +215,13 @@ via villkor och styra sorteringsriktning inom sin grupp.
 
 - **OUL-FR-22.1** OUL ska spara `aktivitet_id` och `processvy_url` från `process_info` när en uppgift skapas. Båda är valfria, och en uppgift utan dem skapas som vanligt.
 - **OUL-FR-22.2** OUL ska returnera fälten på uppgiften (`OperativUppgift`) i samma svar som innehåller uppgiftens `url`, när de finns.
+
+### IDN-FR-02 — Identitet i sökningen på individ (FKPOC-1598)
+
+Identitet beskrivs med `Idtyp { typId, varde }` i Rimfrosts kontrakt (berättelsen FKPOC-1596). Sökbodyn i `POST /uppgifter/individ/unassignable` hade tidigare de platta fälten `id_typ`/`id_varde`.
+
+- **IDN-FR-02.3** OUL ska använda `rimfrost-service-oul-openapi` 3.0.0 och läsa individens identitet från `individ` (`typId`/`varde`). Sökningen ska ge samma resultat som tidigare för samma identitet.
+- **IDN-NFR-01.1** OUL stöder inte det gamla formatet. En body med `id_typ`/`id_varde` i stället för `individ` avvisas med HTTP 400.
 
 ### IDN-FR-03 — Identitet i management-kontrakten (FKPOC-1602)
 

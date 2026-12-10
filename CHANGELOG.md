@@ -2,6 +2,23 @@
 
 Changelog of rimfrost-service-oul.
 
+## 2.0.0 (2026-12-10)
+
+### Breaking changes
+
+-  bump oul-openapi to 3.0.0 and read individ as Idtyp in individ search (FKPOC-1598) ([1a593](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/1a5933cd2ec3591) LisaWedin_Ductus)  
+
+### Features
+
+-  bump oul-openapi to 3.0.0 and read individ as Idtyp in individ search (FKPOC-1598) ([1a593](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/1a5933cd2ec3591) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  åtgärda review-kommentarer (FKPOC-1598) ([11f08](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/11f0838675ad364) LisaWedin_Ductus)  
+
+### Other changes
+
+
 ## 1.10.0 (2026-11-30)
 
 ### Features
