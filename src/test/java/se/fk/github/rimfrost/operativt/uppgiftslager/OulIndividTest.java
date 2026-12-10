@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.PostUppgifterIndividUnassignableRequest;
+import se.fk.rimfrost.oul.handlaggning.jaxrsspec.controllers.generatedsource.model.PostUppgifterIndividUnassignableResponse;
 import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -51,7 +52,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       var createResponse = sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
 
       var response = postUppgifterIndividUnassignable(request, handlaggareId);
 
@@ -79,7 +80,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
 
       var response = postUppgifterIndividUnassignable(request, handlaggareId);
 
@@ -107,7 +108,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
 
       var response = postUppgifterIndividUnassignable(request, handlaggareId);
 
@@ -139,7 +140,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       var createResponse = sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
 
       var response = postUppgifterIndividUnassignable(request, handlaggareId);
 
@@ -164,7 +165,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
       request.addStatusesItem(PostUppgifterIndividUnassignableRequest.StatusesEnum.TILLDELAD);
 
       var response = postUppgifterIndividUnassignable(request, handlaggareId);
@@ -188,7 +189,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       var createResponse = sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
       request.addStatusesItem(PostUppgifterIndividUnassignableRequest.StatusesEnum.NY);
 
       var response = postUppgifterIndividUnassignable(request, handlaggareId);
@@ -211,7 +212,7 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
 
       postUppgifterIndividUnassignable(request, handlaggareId, 500);
    }
@@ -234,9 +235,57 @@ public class OulIndividTest extends OulTestBase
       createRequest.setAssignable(false);
       sendCreateUppgiftRequest(createRequest);
 
-      var request = new PostUppgifterIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
+      var request = newIndividUnassignableRequest(INDIVID_TYP_ID, INDIVID_VARDE);
 
       postUppgifterIndividUnassignable(request, handlaggareId, 500);
+   }
+
+   @Test
+   @DisplayName("IDN-FR-02.3: Accepts raw JSON body with individ as Idtyp {typId, varde} and returns the matched uppgift")
+   public void should_accept_raw_json_with_individ_idtyp() throws Exception
+   {
+      var handlaggareId = UUID.randomUUID();
+      var handlaggningId = UUID.randomUUID();
+
+      wireMockServer.stubFor(WireMock.get(WireMock.urlPathEqualTo("/handlaggning/" + handlaggningId))
+            .willReturn(WireMock.aResponse().withStatus(200)
+                  .withHeader("Content-Type", "application/json")
+                  .withBody(handlaggningWithIndivid(handlaggningId))));
+
+      var createRequest = OulTestData.newCreateUppgiftRequest(handlaggningId);
+      createRequest.setAssignable(false);
+      var createResponse = sendCreateUppgiftRequest(createRequest);
+
+      var body = """
+            {"individ":{"typId":"%s","varde":"%s"},"statuses":["Ny"]}""".formatted(INDIVID_TYP_ID, INDIVID_VARDE);
+
+      var responseJson = postUppgifterIndividUnassignableRaw(body, handlaggareId, 200);
+
+      var response = objectMapper.readValue(responseJson, PostUppgifterIndividUnassignableResponse.class);
+      assertEquals(1, response.getOperativaUppgifter().size());
+      var uppgift = response.getOperativaUppgifter().getFirst();
+      assertEquals(createResponse.getUppgiftId(), uppgift.getUppgiftId());
+      assertEquals(YRKANDE_ROLL_ID, uppgift.getYrkandeRoll());
+   }
+
+   @Test
+   @DisplayName("IDN-NFR-01.1: Rejects the old body format with flat id_typ/id_varde with 400")
+   public void should_return_400_for_old_flat_id_format()
+   {
+      var body = """
+            {"id_typ":"%s","id_varde":"%s","statuses":["Ny"]}""".formatted(INDIVID_TYP_ID, INDIVID_VARDE);
+
+      postUppgifterIndividUnassignableRaw(body, UUID.randomUUID(), 400);
+   }
+
+   @Test
+   @DisplayName("IDN-FR-02.3: Rejects individ without varde with 400")
+   public void should_return_400_when_individ_varde_missing()
+   {
+      var body = """
+            {"individ":{"typId":"%s"}}""".formatted(INDIVID_TYP_ID);
+
+      postUppgifterIndividUnassignableRaw(body, UUID.randomUUID(), 400);
    }
 
    /**
