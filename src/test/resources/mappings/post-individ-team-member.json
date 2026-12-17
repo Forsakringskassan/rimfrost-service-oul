@@ -1,0 +1,36 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/individ/team",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.individ.typId",
+          "equalTo": "4c34906c-03d9-425f-9a1a-062ef6eb88c7"
+        }
+      },
+      {
+        "matchesJsonPath": {
+          "expression": "$.individ.varde",
+          "matches": "a1a1a1a1-.+"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "team": [
+        {
+          "id": 1,
+          "namn": "Test Team",
+          "kontor": "Test"
+        }
+      ]
+    }
+  }
+}

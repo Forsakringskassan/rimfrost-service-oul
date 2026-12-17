@@ -75,7 +75,7 @@
     <dependency>
       <groupId>se.fk.rimfrost.team</groupId>
       <artifactId>rimfrost-service-team-openapi-jaxrs-spec</artifactId>
-      <version>0.1.3</version>
+      <version>0.3.0</version>
     </dependency>
     <dependency>
       <groupId>se.fk.rimfrost.framework.handlaggning</groupId>
@@ -85,7 +85,7 @@
     <dependency>
       <groupId>se.fk.rimfrost.adapter.team</groupId>
       <artifactId>rimfrost-adapter-team</artifactId>
-      <version>0.0.4</version>
+      <version>0.1.0</version>
     </dependency>
     <dependency>
       <groupId>se.fk.rimfrost.framework.sid</groupId>
