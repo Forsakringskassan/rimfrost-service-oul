@@ -189,7 +189,7 @@ public class OulTeamTest extends OulTestBase
    @DisplayName("GET /uppgifter/team returns 500 when team API is unavailable")
    public void getTeamTasks_returns500_whenTeamApiUnavailable()
    {
-      wireMockServer.stubFor(WireMock.get(WireMock.urlPathMatching("/individ/.+/team"))
+      wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/individ/team"))
             .willReturn(WireMock.aResponse().withStatus(500)));
 
       getTeamTasks(UUID.randomUUID(), 500);
@@ -203,7 +203,7 @@ public class OulTeamTest extends OulTestBase
       var original = assignTaskToHandlaggare(TEAM_MEMBER_1);
       var uppgiftId = original.getOperativUppgift().getUppgiftId();
 
-      wireMockServer.stubFor(WireMock.get(WireMock.urlPathMatching("/individ/.+/team"))
+      wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/individ/team"))
             .willReturn(WireMock.aResponse().withStatus(500)));
 
       reassignTask(uppgiftId, UUID.randomUUID(), 500);
@@ -220,11 +220,19 @@ public class OulTeamTest extends OulTestBase
       var uppgiftId = getAssignedTasks(assignee).getOperativaUppgifter().getFirst().getUppgiftId();
 
       // Stub assignee's team lookup to 404 → NotFoundException caught → empty set → isSameTeam returns false → 403
-      wireMockServer.stubFor(WireMock.get(WireMock.urlPathEqualTo(
-            "/individ/" + oulHandlaggareTypId + "/" + assignee + "/team"))
+      wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/individ/team"))
+            .withRequestBody(WireMock.matchingJsonPath("$.individ.typId", WireMock.equalTo(oulHandlaggareTypId)))
+            .withRequestBody(WireMock.matchingJsonPath("$.individ.varde", WireMock.equalTo(assignee.toString())))
             .willReturn(WireMock.aResponse().withStatus(404)));
 
       reassignTask(uppgiftId, TEAM_MEMBER_1, 403);
+
+      // Prove the 404 stub was the one served, not the catch-all (empty team list → also 403)
+      assertTrue(wireMockServer.getAllServeEvents().stream()
+            .anyMatch(e -> e.getRequest().getUrl().equals("/individ/team")
+                  && e.getRequest().getBodyAsString().contains(assignee.toString())
+                  && e.getResponse().getStatus() == 404),
+            "Expected POST /individ/team for the assignee to be answered with 404");
    }
 
    @Test

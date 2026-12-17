@@ -229,6 +229,12 @@ Identitet beskrivs med `Idtyp { typId, varde }` i Rimfrosts kontrakt (berättels
 
 - **IDN-FR-03.3** OUL ska använda `rimfrost-service-oul-management-openapi` 2.0.0 och `rimfrost-service-oul-management-regler-openapi` 0.2.0. Identiteter i management- och regler-API:t (`handlaggar_id`, `utforare`) läses och skrivs med `typId`/`varde`, inte `typ_id`.
 
+### IDN-FR-07 — Identitet i bodyn vid uppslag av team (FKPOC-1628)
+
+Team-tjänstens `GET /individ/{typId}/{varde}/team` hade identiteten i URL:en. I team-openapi 0.3.0 ersätts den av `POST /individ/team` med `individ: Idtyp` i bodyn, så att personuppgifter inte syns i URL:er.
+
+- **IDN-FR-07.5** OUL ska använda `rimfrost-service-team-openapi-jaxrs-spec` 0.3.0 och `rimfrost-adapter-team` 0.1.0, som slår upp handläggarens team med `POST /individ/team` och bodyn `{ individ: { typId, varde } }`. Samma handläggare ska ge samma team som tidigare (OUL-FR-16).
+
 ---
 
 ## Uppgiftsstatus

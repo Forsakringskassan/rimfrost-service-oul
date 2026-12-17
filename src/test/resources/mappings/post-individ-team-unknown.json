@@ -1,0 +1,24 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "POST",
+    "urlPath": "/individ/team",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$.individ.typId"
+      },
+      {
+        "matchesJsonPath": "$.individ.varde"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "team": []
+    }
+  }
+}

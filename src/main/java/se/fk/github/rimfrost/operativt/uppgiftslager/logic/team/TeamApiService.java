@@ -19,9 +19,9 @@ import java.util.stream.Stream;
 /**
  * {@link TeamService} implementation backed by the team API.
  *
- * <p>Resolves team membership by calling {@code GET /individ/{idTyp}/{idVarde}/team}
- * to retrieve the caller's teams, then {@code GET /team/{teamId}/individer} to fetch
- * each team's members. Results are aggregated and deduplicated.
+ * <p>Resolves team membership by calling {@code POST /individ/team} with the caller's
+ * identity ({@code individ: {typId, varde}}) in the request body to retrieve the caller's
+ * teams, then {@code GET /team/{teamId}/individer} to fetch each team's members. Results are aggregated and deduplicated.
  *
  * <p>All lookups are performed at call time with no caching, per OUL-FR-16.2.
  */
