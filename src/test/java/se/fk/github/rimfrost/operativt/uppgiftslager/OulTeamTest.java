@@ -226,6 +226,13 @@ public class OulTeamTest extends OulTestBase
             .willReturn(WireMock.aResponse().withStatus(404)));
 
       reassignTask(uppgiftId, TEAM_MEMBER_1, 403);
+
+      // Prove the 404 stub was the one served, not the catch-all (empty team list → also 403)
+      assertTrue(wireMockServer.getAllServeEvents().stream()
+            .anyMatch(e -> e.getRequest().getUrl().equals("/individ/team")
+                  && e.getRequest().getBodyAsString().contains(assignee.toString())
+                  && e.getResponse().getStatus() == 404),
+            "Expected POST /individ/team for the assignee to be answered with 404");
    }
 
    @Test
