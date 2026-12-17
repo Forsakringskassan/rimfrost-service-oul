@@ -2,6 +2,19 @@
 
 Changelog of rimfrost-service-oul.
 
+## 3.1.0 (2026-12-17)
+
+### Features
+
+-  bump team-openapi to 0.3.0 and adapter-team to 0.1.0 for POST /individ/team (FKPOC-1628) ([63c19](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/63c19de7a0965d5) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  åtgärda review-kommentarer (FKPOC-1628) ([fce95](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/fce959ea9bed32d) LisaWedin_Ductus)  
+
+### Other changes
+
+
 ## 3.0.0 (2026-12-10)
 
 ### Breaking changes
