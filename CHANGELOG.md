@@ -2,6 +2,23 @@
 
 Changelog of rimfrost-service-oul.
 
+## 3.2.0 (2026-12-28)
+
+### Features
+
+-  revert check-internal-deps workflow ref back to main ([d8900](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/d8900c53679e9b1) Ulf Slunga)  
+-  point check-internal-deps workflow at fix branch for testing ([15acb](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/15acb5213031dc0) Ulf Slunga)  
+-  add workflow to check for outdated internal se.fk dependencies on PRs ([99355](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/993557f9197952e) Ulf Slunga)  
+-  trigger workflow test ([73836](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/73836d059483089) Ulf Slunga)  
+
+### Bug Fixes
+
+-  bump rimfrost-adapter-permissions to 0.1.0 and update WireMock stubs to new request shape ([c0f71](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/c0f7108e6aa99a5) Ulf Slunga)  
+
+### Dependency updates
+
+- update dependency org.wiremock:wiremock to v3.13.3 ([b58b1](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/b58b1889671f547) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c ([26916](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/26916a428b433f0) renovate[bot])  
 ## 3.1.0 (2026-12-17)
 
 ### Features
