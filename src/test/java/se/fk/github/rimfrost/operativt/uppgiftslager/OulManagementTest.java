@@ -327,7 +327,7 @@ public class OulManagementTest extends OulTestBase
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("{\"sid\":true}")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(handlaggareId.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(handlaggareId.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
@@ -367,7 +367,7 @@ public class OulManagementTest extends OulTestBase
 
       var targetHandlaggareId = UUID.randomUUID();
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(targetHandlaggareId.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(targetHandlaggareId.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
