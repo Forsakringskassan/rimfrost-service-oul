@@ -131,7 +131,7 @@ public class OulIndividTest extends OulTestBase
                   .withHeader("Content-Type", "application/json")
                   .withBody("{\"sid\":true}")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(handlaggareId.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(handlaggareId.toString())))
             .willReturn(WireMock.aResponse().withStatus(200)
                   .withHeader("Content-Type", "application/json")
                   .withBody("true")));

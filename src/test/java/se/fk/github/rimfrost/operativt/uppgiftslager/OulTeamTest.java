@@ -255,11 +255,11 @@ public class OulTeamTest extends OulTestBase
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("{\"sid\":true}")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_2.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_2.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_3.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_3.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
@@ -286,7 +286,7 @@ public class OulTeamTest extends OulTestBase
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("{\"sid\":true}")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_1.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_1.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
@@ -311,11 +311,11 @@ public class OulTeamTest extends OulTestBase
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("{\"sid\":true}")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_1.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_1.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_3.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_3.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
@@ -344,7 +344,7 @@ public class OulTeamTest extends OulTestBase
       // conflated with FKPOC-940's own list-time SID-recheck, which would otherwise also remove
       // it from TEAM_MEMBER_1's list if they too lacked behörighet.
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_1.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_1.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
@@ -371,7 +371,7 @@ public class OulTeamTest extends OulTestBase
                   .withBody("{\"sid\":true}")));
 
       wireMockServer.stubFor(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.matchingJsonPath("$.idVarde", WireMock.equalTo(TEAM_MEMBER_2.toString())))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(TEAM_MEMBER_2.toString())))
             .willReturn(WireMock.aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                   .withBody("true")));
 
