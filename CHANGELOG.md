@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-service-oul.
 
+## 3.2.1 (2026-12-30)
+
+### Bug Fixes
+
+-  bump rimfrost-framework-handlaggning-adapter, rimfrost-adapter-team, rimfrost-framework-sid-adapter, rimfrost-adapter-identity, rimfrost-adapter-permissions ([f0fac](https://github.com/Forsakringskassan/rimfrost-service-oul/commit/f0fac103bb0454c) Ulf Slunga)  
+
 ## 3.2.0 (2026-12-28)
 
 ### Features
